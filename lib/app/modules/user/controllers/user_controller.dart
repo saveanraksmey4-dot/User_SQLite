@@ -16,9 +16,13 @@ class UserController extends GetxController{
   final message = "".obs;
   // Rxn<List<User>> result = Rxn<List<User>>();
   Future<void> createUser(Map<String, dynamic> row)async{
-    final id = await DatabaseHelper.insertUser(row: row);
-    if(id > 0){
-      await getAllUsers();
+    try{
+      final id = await DatabaseHelper.insertUser(row: row);
+      if(id > 0){
+        await getAllUsers();
+      }
+    }catch(e){
+      Get.snackbar("Error Exception", e.toString());
     }
   }
 
@@ -41,9 +45,13 @@ class UserController extends GetxController{
   }
 
   Future<void> deleteUser({required int id})async{
-    final int reuslt = await DatabaseHelper.deleteUser(id: id);
-    if(reuslt != 0){
-      await getAllUsers();
+    try{
+      final int reuslt = await DatabaseHelper.deleteUser(id: id);
+      if(reuslt != 0){
+        await getAllUsers();
+      }
+    }catch(e){
+      Get.snackbar("Error Exception", e.toString());
     }
   }
 
